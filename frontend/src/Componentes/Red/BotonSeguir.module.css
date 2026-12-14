@@ -1,0 +1,43 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 136px;
+  height: 36px;
+  padding: 0 14px;
+  white-space: nowrap;
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: #ffffff;
+
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.boton.siguiendo {
+  background-color: rgb(255, 195, 65);
+  color: #1c1917;
+}
+
+.boton.siguiendo:hover {
+  background-color: rgb(245, 180, 45);
+}
+
+.boton:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.boton:active {
+  transform: translateY(2px);
+}

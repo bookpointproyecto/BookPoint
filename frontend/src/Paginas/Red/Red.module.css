@@ -1,0 +1,140 @@
+.contenedor {
+  width: 100%;
+}
+
+.navegacion {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.botonNavegacion {
+  padding: 12px 2px;
+  margin-bottom: -1px;
+
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.botonNavegacion:hover {
+  color: var(--color-primary-text);
+}
+
+.botonNavegacion.activo {
+  color: var(--color-primary-text);
+  border-bottom-color: var(--color-primary-text);
+}
+
+.listado {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  width: 100%;
+}
+
+.tarjeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  width: 100%;
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.15s ease;
+}
+
+.tarjeta:hover {
+  background-color: var(--color-surface-secondary);
+}
+
+.enlacePerfil {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.enlacePerfil img {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  object-fit: cover;
+}
+
+.enlacePerfil:hover .nombre {
+  color: var(--color-primary);
+}
+
+.informacion {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nombre {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text);
+  transition: color 0.15s ease;
+}
+
+.nombreUsuario {
+  font-family: var(--font-family-heading);
+  font-style: italic;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.mensajeVacio {
+  margin: 40px 0;
+  font-size: var(--font-size-sm);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.iconoCarga {
+  display: block;
+  margin: 32px auto;
+  color: var(--color-primary);
+  animation: cargar 1s linear infinite;
+}
+
+@keyframes cargar {
+  to {
+    transform: rotate(360deg);
+  }
+}

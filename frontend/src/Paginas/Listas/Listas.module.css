@@ -1,0 +1,180 @@
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  width: 100%;
+}
+
+.contenedor > p {
+  margin-top: 40px;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.busqueda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  height: 36px;
+  padding: 0 12px;
+  background-color: var(--color-surface-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.busqueda svg {
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.busqueda input {
+  width: 100%;
+  appearance: none;
+  border: none;
+  background-color: transparent;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.busqueda input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.busqueda:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.busqueda input:focus {
+  outline: none;
+}
+
+.botonCrearLista {
+  text-decoration: none;
+  appearance: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  margin-left: auto;
+  flex-shrink: 0;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-md);
+  color: #ffffff;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease;
+}
+
+.botonCrearLista:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.botonCrearLista:active {
+  transform: translateY(2px);
+}
+
+.seccionLista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.encabezadoLista {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.informacionLista {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.informacionLista h2 {
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+}
+
+.informacionLista span {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.enlaceVerTodo {
+  flex-shrink: 0;
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.enlaceVerTodo:hover {
+  color: var(--color-primary-text);
+}
+
+.iconoCarga {
+  display: block;
+  margin: 32px auto;
+  color: var(--color-primary);
+  animation: cargar 1s linear infinite;
+}
+
+@keyframes cargar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .cabecera {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .busqueda {
+    max-width: none;
+  }
+
+  .botonCrearLista {
+    width: 100%;
+  }
+}

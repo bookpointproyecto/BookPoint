@@ -1,0 +1,93 @@
+.marcoPortada {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  transition: transform 0.3s ease;
+}
+
+.marcoPortada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.marcoPortada:hover {
+  transform: translateY(-5px);
+}
+
+.imagenPortada {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 160px;
+  padding: px;
+
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+  background-color: transparent;
+}
+
+.tarjeta.tarjetaExplorar {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+
+.tarjetaExplorar .marcoPortada {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+}
+
+.tarjetaExplorar .imagenPortada {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.tarjeta.tarjetaExplorar:hover {
+  background-color: transparent;
+}
+
+.informacion {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.informacion h3,
+:global(p) {
+  margin: 0;
+}
+
+.titulo {
+  margin: 0;
+
+  line-height: var(--line-height-card);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.autor {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-small);
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,188 @@
+.tarjetaEstado,
+.tarjetaReview {
+  width: 100%;
+  padding: 18px 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cabeceraEstado,
+.cabeceraReview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.imagenPerfil {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.imagenPerfil img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nombreUsuario {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nombreUsuario:hover {
+  text-decoration: underline;
+}
+
+.fechaActividad {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.cuerpoEstado,
+.cuerpoReview {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.portadaLibro {
+  display: block;
+  width: 105px;
+  flex-shrink: 0;
+}
+
+.portadaLibro img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.portadaLibro img:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.informacionEstado,
+.informacionReview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.enlaceEstado,
+.enlaceReview {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.tituloEstado,
+.tituloReview {
+  color: var(--color-text);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tituloEstado:hover,
+.tituloReview:hover {
+  text-decoration: underline;
+}
+
+.autorEstado,
+.autorReview {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.informacionReview p {
+  margin: 5px 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.65;
+}
+
+.contenedorTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.textoReview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-line;
+}
+
+.textoReview.expandido {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+}
+
+.botonTexto {
+  appearance: none;
+  border: none;
+  padding: 0;
+  margin-top: 4px;
+  width: fit-content;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.botonTexto:hover {
+  text-decoration: underline;
+  color: var(--color-primary-text);
+}
+
+@media (max-width: 600px) {
+  .tarjetaEstado,
+  .tarjetaReview {
+    padding: 12px;
+  }
+
+  .cuerpoEstado,
+  .cuerpoReview {
+    gap: 12px;
+  }
+
+  .portadaLibro {
+    width: 85px;
+  }
+
+  .portadaLibro img {
+    height: 130px;
+  }
+}

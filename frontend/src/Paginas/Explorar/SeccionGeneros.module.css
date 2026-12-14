@@ -1,0 +1,78 @@
+.contenedor {
+  width: 100%;
+}
+
+.lista {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 8px;
+
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+}
+
+.lista li {
+  flex-shrink: 0;
+}
+
+.boton,
+.botonActivo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 36px;
+  padding: 0 16px;
+
+  border: 1px solid;
+  border-radius: var(--radius-md);
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.boton:active,
+.botonActivo:active {
+  transform: translateY(2px);
+}
+
+.boton {
+  background-color: var(--color-surface-secondary);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.boton:hover {
+  background-color: var(--color-dropdown-hover);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.botonActivo {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
+.botonActivo:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.boton:focus-visible,
+.botonActivo:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

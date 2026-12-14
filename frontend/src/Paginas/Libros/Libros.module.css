@@ -1,0 +1,23 @@
+.contenedor {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.mensajeEstado {
+  margin: 0;
+  padding: 56px 0;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.listaColecciones {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.coleccion {
+  width: 100%;
+}

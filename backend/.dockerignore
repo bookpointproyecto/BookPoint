@@ -1,0 +1,29 @@
+# Control de versiones
+.git
+.gitignore
+
+
+# IDEs
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+
+
+# Maven. Se pone el target porque primero se filtra y se excluye las carpetas que esten en ignore y luego al hacer run
+# se crearia de nuevo. Es decir estamos sobreescribiendo la compilacion anterior.
+target/  
+.mvn/
+mvnw
+mvnw.cmd
+
+
+# Configuración
+.env
+.env.*
+
+
+# Archivos temporales
+*.log
+*.tmp

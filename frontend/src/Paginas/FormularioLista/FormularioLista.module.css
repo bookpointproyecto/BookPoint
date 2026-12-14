@@ -1,0 +1,124 @@
+.contenedor {
+  width: 100%;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campoNombre {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campoNombre input {
+  appearance: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--color-surface-secondary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  transition: border-color 0.2s ease;
+}
+
+.campoNombre input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+.campoDescripcion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campoDescripcion textarea {
+  border-radius: 8px;
+  padding: 8px 12px;
+  resize: vertical;
+  background-color: var(--color-surface-secondary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  transition: border-color 0.2s ease;
+}
+
+.campoDescripcion textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.grupoBotones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.boton {
+  appearance: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease;
+}
+.boton:active {
+  transform: translateY(2px);
+}
+
+.boton.botonCancelar {
+  background-color: var(--color-surface-secondary);
+  border: 1px solid var(--color-border-inputs);
+  color: var(--color-text);
+}
+
+.boton.botonCancelar:hover {
+  background-color: var(--color-dropdown-hover);
+}
+
+.boton.botonGuardar {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.boton.botonGuardar:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.boton.botonEliminar {
+  background-color: #c62828;
+  color: #ffffff;
+}
+
+.boton.botonEliminar:hover {
+  background-color: #b71c1c;
+}

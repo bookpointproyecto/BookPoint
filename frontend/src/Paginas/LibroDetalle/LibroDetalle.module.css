@@ -1,0 +1,252 @@
+.contenedor {
+  width: 100%;
+  min-height: 80vh;
+  padding-top: 96px;
+  padding-bottom: 96px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.contenido {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.distribucionLibro {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.contenedorPortada {
+  position: sticky;
+  top: 92px;
+  width: 100%;
+}
+
+.portada {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.columnaInformacion {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.informacionLibro {
+  min-width: 0;
+}
+
+.cabeceraLibro {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.datosGenerales {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+.contenedorBotonEstado {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.tituloAutor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.tituloAutor h1 {
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: clamp(30px, 3.5vw, 44px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  color: var(--color-text);
+}
+
+.autor {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  line-height: 1.4;
+}
+
+.datosEdicion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.separador {
+  color: var(--color-text-secondary);
+}
+
+.puntuacion {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.puntuacion span {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.cabeceraBarra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cabeceraBarra h2 {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+}
+
+.descripcion {
+  margin-top: 28px;
+}
+
+.descripcionTexto {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.75;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  white-space: pre-line;
+}
+
+.descripcionTextoExpandida {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+}
+
+.descripcionVacia {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.descripcionBoton {
+  appearance: none;
+  border: none;
+  padding: 0;
+  margin-top: 8px;
+  background: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.descripcionBoton:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.mensajeCarga {
+  margin: 0;
+  padding: 64px 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.mensajeError {
+  margin: 12px 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+.reviews {
+  min-height: 400px;
+}
+
+@media (max-width: 760px) {
+  .contenedor {
+    padding-top: 76px;
+    padding-bottom: 64px;
+  }
+
+  .contenido {
+    padding: 0 20px;
+  }
+
+  .distribucionLibro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .contenedorPortada {
+    position: static;
+    width: min(200px, 65%);
+    margin: 0 auto;
+  }
+
+  .cabeceraLibro {
+    align-items: center;
+    text-align: center;
+  }
+
+  .datosGenerales {
+    align-items: center;
+  }
+
+  .tituloAutor {
+    align-items: center;
+  }
+
+  .datosEdicion {
+    justify-content: center;
+  }
+
+  .contenedorBotonEstado {
+    justify-content: center;
+  }
+}

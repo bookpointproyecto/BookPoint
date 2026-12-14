@@ -1,0 +1,167 @@
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.filtrosLibros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.listaEstados {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listaEstados li {
+  flex-shrink: 0;
+}
+
+.opcionEstado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 36px;
+  padding: 0 16px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background-color: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.opcionEstado:hover {
+  background-color: var(--color-primary-hover);
+  color: white;
+  border-color: var(--color-primary-hover);
+}
+
+.opcionEstado.activo {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.filtrosSecundarios {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.barraBusqueda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  background-color: var(--color-surface-secondary);
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.barraBusqueda svg {
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.barraBusqueda input {
+  width: 240px;
+  appearance: none;
+  border: none;
+  background-color: transparent;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.barraBusqueda input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.barraBusqueda:focus-within {
+  outline: 2px solid var(--color-primary);
+}
+
+.barraBusqueda input:focus {
+  outline: none;
+}
+
+.contenedorLibros {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.contenedorLibros p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.listaLibros {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1000px;
+  gap: 8px;
+
+  margin: 0 auto;
+  padding: 0 0 4px;
+  list-style: none;
+}
+
+.iconoCarga {
+  display: block;
+  margin: 32px auto;
+  color: var(--color-primary);
+  animation: cargar 1s linear infinite;
+}
+
+@keyframes cargar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .filtrosLibros {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .listaEstados {
+    flex-wrap: wrap;
+  }
+
+  .filtrosSecundarios,
+  .barraBusqueda {
+    width: 100%;
+  }
+
+  .barraBusqueda input {
+    width: 100%;
+  }
+}

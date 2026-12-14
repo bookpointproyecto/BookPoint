@@ -1,0 +1,434 @@
+.contenedor {
+  position: relative;
+  width: fit-content;
+  flex: 0 0 auto;
+}
+
+.contenedor.anchoCompleto {
+  width: 100%;
+}
+
+.boton {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+
+  appearance: none;
+  border: none;
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  transition:
+    transform 0.12s ease,
+    filter 0.15s ease,
+    background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.estadoQuieroLeer {
+  background-color: #eab308;
+  color: #1c1917;
+}
+
+.estadoLeyendo {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.estadoTerminado {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.boton:hover {
+  filter: brightness(1.06);
+}
+
+.boton:active {
+  filter: brightness(0.95);
+  transform: translateY(1px);
+}
+
+.desplegable {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 280px;
+  max-width: calc(100vw - 32px);
+  min-height: 310px;
+
+  background-color: var(--color-dropdown-background);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  padding: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+
+  overflow: hidden;
+  z-index: 999;
+}
+.desplegable.desplegableDerecha {
+  left: 0;
+  right: auto;
+}
+.contenedor.anchoCompleto .desplegable {
+  left: 0;
+  right: auto;
+  width: 280px;
+}
+.panelPrincipal {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tituloLibro {
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.opcionEstado {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  appearance: none;
+  border: none;
+  padding: 8px 10px;
+  margin: 0;
+  border-radius: var(--radius-md);
+
+  background-color: transparent;
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.opcionEstado:hover {
+  background-color: var(--color-dropdown-hover);
+  color: var(--color-primary-text);
+}
+
+.opcionSeleccionada {
+  color: var(--color-primary-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.contenidoOpcionLista {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.opcionEstado.opcionLista {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.opcionEstado.opcionLista > svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.opcionEstado.opcionLista:hover > svg {
+  transform: translateX(4px);
+}
+
+.panelListas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  background-color: var(--color-dropdown-background);
+  padding: 12px;
+  transform: translateX(30%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+  overflow: hidden;
+}
+
+.panelListas.abierto {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cabeceraPanelListas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.botonRetroceder {
+  appearance: none;
+  border: none;
+  background-color: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  align-self: flex-start;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.botonRetroceder > svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+  color: var(--color-text-secondary);
+}
+
+.botonRetroceder:hover > svg {
+  transform: translateX(-4px);
+}
+
+.botonCrearLista {
+  appearance: none;
+  border: none;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+
+  background-color: var(--color-primary);
+
+  padding: 6px 12px 6px 8px;
+  color: white;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.botonCrearLista:active {
+  transform: translateY(2px);
+}
+
+.botonCrearLista:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.filtroListas {
+  appearance: none;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-secondary);
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  width: 100%;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  transition: border-color 0.2s ease;
+}
+
+.filtroListas:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.listaListas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.listaListas::-webkit-scrollbar {
+  display: none;
+}
+
+.elementoLista {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.elementoLista label {
+  flex: 1;
+  cursor: pointer;
+}
+
+.elementoLista:hover {
+  background-color: var(--color-dropdown-hover);
+}
+
+.elementoLista input {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+
+  border: 1px solid var(--color-border-inputs);
+  border-radius: 4px;
+  background-color: var(--color-surface-secondary);
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.elementoLista input::before {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+
+.elementoLista input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.elementoLista input:checked::before {
+  transform: rotate(45deg) scale(1);
+}
+
+.elementoLista input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.panelCrearLista {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  background-color: var(--color-dropdown-background);
+  padding: 12px;
+
+  transform: translateX(30%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.panelCrearLista.abierto {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.panelCrearLista h2 {
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.formularioCrearLista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formularioCrearLista label {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+  color: var(--color-text);
+}
+
+.formularioCrearLista input,
+.formularioCrearLista textarea {
+  appearance: none;
+  border: 1px solid var(--color-border);
+  padding: 8px;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  background-color: var(--color-surface-secondary);
+  border-radius: var(--radius-md);
+  resize: none;
+  transition: border-color 0.2s ease;
+}
+
+.formularioCrearLista input:focus,
+.formularioCrearLista textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.botonGuardarLista {
+  appearance: none;
+  border: none;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-left: auto;
+
+  background-color: var(--color-primary);
+
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  color: white;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease;
+
+  cursor: pointer;
+}
+
+.botonGuardarLista:active {
+  transform: translateY(2px);
+}
+
+.botonGuardarLista:hover {
+  background-color: var(--color-primary-hover);
+}

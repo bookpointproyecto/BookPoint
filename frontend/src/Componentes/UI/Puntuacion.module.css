@@ -1,0 +1,36 @@
+.contenedor {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.estrellasBase {
+  display: flex;
+  gap: 2px;
+}
+
+.estrellasPrevisualizacion {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  gap: 2px;
+}
+
+.estrellasPrevisualizacion button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.estrellasPrevisualizacion.soloLectura button {
+  cursor: default;
+}

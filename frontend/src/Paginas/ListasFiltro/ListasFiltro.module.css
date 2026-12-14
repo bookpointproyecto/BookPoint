@@ -1,0 +1,263 @@
+.contenedor {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.informacionLista {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.informacionLista h1 {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-base);
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.informacionLista p {
+  margin: 0;
+  padding: 0;
+  max-width: 680px;
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.contenedorMenu {
+  position: relative;
+  display: flex;
+  z-index: 20;
+}
+
+.botonMenu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.botonMenu:hover {
+  background-color: transparent;
+  color: var(--color-text);
+}
+
+.botonAnadir {
+  text-decoration: none;
+  appearance: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  width: fit-content;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-md);
+  color: #ffffff;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease;
+}
+
+.botonAnadir:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.botonAnadir:active {
+  transform: translateY(2px);
+}
+
+.menuDesplegable {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  z-index: 30;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+
+  background-color: var(--color-dropdown-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.menuDesplegable a,
+.menuDesplegable button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+
+  font: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  text-align: left;
+  text-decoration: none;
+
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.menuDesplegable a:hover,
+.menuDesplegable button:hover {
+  background-color: var(--color-dropdown-hover);
+  color: var(--color-text-hover);
+}
+
+.filtros {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.busqueda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  background-color: var(--color-surface-secondary);
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.busqueda svg {
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.busqueda input {
+  width: 260px;
+  appearance: none;
+  border: none;
+  background-color: transparent;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.busqueda input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.busqueda:focus-within {
+  outline: 2px solid var(--color-primary);
+}
+
+.busqueda input:focus {
+  outline: none;
+}
+
+.contenedorLibros p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin: 40px 0;
+}
+
+.listaLibros {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1000px;
+  gap: 8px;
+
+  margin: 0 auto;
+  padding: 0 0 4px;
+  list-style: none;
+}
+
+.iconoCarga {
+  display: block;
+  margin: 32px auto;
+  color: var(--color-primary);
+  animation: cargar 1s linear infinite;
+}
+
+@keyframes cargar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .cabecera {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .acciones {
+    justify-content: flex-end;
+  }
+
+  .filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .busqueda {
+    width: 100%;
+  }
+
+  .busqueda input {
+    width: 100%;
+  }
+}

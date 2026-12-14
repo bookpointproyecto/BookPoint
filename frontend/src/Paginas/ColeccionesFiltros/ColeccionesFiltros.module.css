@@ -1,0 +1,191 @@
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 105px 32px 80px;
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+
+  text-align: left;
+}
+
+.cabecera h2 {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.cabecera p {
+  max-width: 650px;
+  margin: 0;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.filtros {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.menuFiltros {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.itemFiltro {
+  display: flex;
+}
+
+.botonPeriodo {
+  display: flex;
+  align-items: center;
+
+  appearance: none;
+  border: none;
+  cursor: pointer;
+
+  padding: 14px 4px;
+
+  background-color: transparent;
+  color: var(--color-text-secondary);
+
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 0px;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.botonPeriodo:hover {
+  background-color: transparent;
+  color: var(--color-text);
+}
+
+.botonPeriodo:not(.seleccionado):hover {
+  border-bottom-color: transparent;
+}
+
+.botonPeriodo.seleccionado,
+.botonPeriodo.seleccionado:hover {
+  color: var(--color-primary-text);
+  border-bottom-color: var(--color-primary-text);
+}
+
+.contenedor > p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  text-align: center;
+}
+
+.contenedorLibros {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.listaLibros {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1000px;
+  gap: 8px;
+
+  margin: 0 auto;
+  padding: 0 0 4px;
+  list-style: none;
+}
+
+.itemLibro {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.posicionLibro {
+  flex-shrink: 0;
+  width: 55px;
+  font-size: 36px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.tarjetaLibro {
+  flex: 1;
+  min-width: 0;
+}
+
+.cargandoMas {
+  display: block;
+  margin: 32px auto;
+  color: var(--color-primary);
+  animation: cargar 1s linear infinite;
+}
+
+@keyframes cargar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.contenedorLibros p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .contenedor {
+    padding: 96px 24px 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  .contenedor {
+    padding: 84px 16px 64px;
+    gap: 28px;
+  }
+
+  .menuFiltros {
+    gap: 16px;
+    overflow-x: auto;
+  }
+
+  .botonPeriodo {
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+  }
+
+  .itemLibro {
+    gap: 12px;
+  }
+
+  .posicionLibro {
+    width: 34px;
+    font-size: 24px;
+  }
+}

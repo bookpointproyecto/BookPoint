@@ -1,0 +1,130 @@
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 96px 32px 96px;
+  min-height: calc(100vh - 64px);
+}
+
+.busqueda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;
+  height: 36px;
+  padding: 0 12px;
+  background-color: var(--color-surface-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.busqueda svg,
+.busqueda:focus-within svg {
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.busqueda:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.busqueda input {
+  width: 100%;
+  appearance: none;
+  border: none;
+  background-color: transparent;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.busqueda input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.busqueda input:focus {
+  outline: none;
+}
+
+.resultados {
+  min-width: 0;
+  margin-top: 8px;
+}
+
+.cabeceraBarra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cabeceraBarra h2 {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+}
+
+.error {
+  margin: 32px 0;
+  font-size: var(--font-size-base);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.iconoCarga {
+  display: block;
+  margin: 32px auto;
+  color: var(--color-primary);
+  animation: cargar 1s linear infinite;
+}
+
+@keyframes cargar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1023px) {
+  .contenedor {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .contenedor {
+    padding-top: 84px;
+    padding-bottom: 64px;
+  }
+}
+
+@media (max-width: 639px) {
+  .contenedor {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .busqueda {
+    max-width: none;
+  }
+
+  .cabeceraBarra {
+    flex-wrap: wrap;
+  }
+}

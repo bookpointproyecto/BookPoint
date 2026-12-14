@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+
+
+# Compilación
+dist/
+.vite/
+
+
+# Control de versiones
+.git
+.gitignore
+
+
+# IDEs
+.idea/
+.vscode/
+
+
+# Configuración
+.env
+.env.*
+
+
+# Archivos temporales
+*.log
+*.tmp
